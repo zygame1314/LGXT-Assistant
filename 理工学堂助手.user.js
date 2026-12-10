@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         理工学堂助手
-// @version      1.1.2
+// @version      1.1.3
 // @description  自动化理工学堂，让学习更轻松！✨自动提交作业、导出题目和跟踪进度，一站式搞定所有任务，提高效率，让你专注学习🚀
 // @author       Yi
 // @match        http://lgxt.wutp.com.cn/*
