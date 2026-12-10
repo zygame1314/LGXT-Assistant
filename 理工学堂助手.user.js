@@ -11,8 +11,8 @@
 // @require      https://cdn.jsdmirror.com/npm/file-saver@2.0.5/dist/FileSaver.min.js
 // @require      https://cdn.jsdmirror.com/npm/docx@7.1.0/build/index.min.js
 // @icon         http://lgxt.wutp.com.cn/favicon.8de18.ico
-// @homepageURL https://lgxt.zygame1314.site
-// @supportURL https://lgxt.zygame1314.site
+// @homepageURL https://lgxt.zygame1314.com
+// @supportURL https://lgxt.zygame1314.com
 // @license MIT
 // ==/UserScript==
 

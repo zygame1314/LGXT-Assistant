@@ -4,7 +4,7 @@
 
 ## 🔗 教程网页
 
-### https://lgxt.zygame1314.site
+### https://lgxt.zygame1314.com
 
 ## 📥 下载与使用
 
