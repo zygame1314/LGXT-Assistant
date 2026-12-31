@@ -24,6 +24,38 @@
         Accept: "*/*",
         "Content-Type": "application/x-www-form-urlencoded",
     };
+    const API_CONCURRENCY_LIMIT = 4;
+    const IMAGE_CONCURRENCY_LIMIT = 6;
+
+    async function runWithConcurrency(items, limit, worker) {
+        const list = Array.from(items);
+        if (list.length === 0) {
+            return [];
+        }
+
+        const results = new Array(list.length);
+        const concurrency = Math.max(1, Math.min(limit, list.length));
+        let nextIndex = 0;
+
+        const runWorker = async () => {
+            while (nextIndex < list.length) {
+                const currentIndex = nextIndex++;
+                try {
+                    const value = await worker(list[currentIndex], currentIndex);
+                    results[currentIndex] = { status: "fulfilled", value };
+                } catch (reason) {
+                    results[currentIndex] = { status: "rejected", reason };
+                }
+            }
+        };
+
+        const workers = [];
+        for (let i = 0; i < concurrency; i++) {
+            workers.push(runWorker());
+        }
+        await Promise.all(workers);
+        return results;
+    }
 
     GM_addStyle(`
         #lgxt-widget {
@@ -299,6 +331,10 @@
             from { opacity: 0; transform: translateY(100%); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes moveLight {
+            0% { left: -50px; }
+            100% { left: 100%; }
+        }
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -528,48 +564,10 @@
                 if (result.code === 0) {
                     document.getElementById("main-content").style.display = "block";
                     document.getElementById("login-prompt").style.display = "none";
-                    getMyCourses();
+                    displayCourses(result.data || []);
                 } else {
                     showNotification("登录失效，请重新登录！", "error");
                     GM_setValue("token", "");
-                    document.getElementById("main-content").style.display = "none";
-                    document.getElementById("login-prompt").style.display = "block";
-                }
-            },
-            onerror: (error) => {
-                showNotification("网络错误，请检查！", "error");
-                console.error(error);
-            },
-        });
-    };
-
-    const getMyCourses = () => {
-        const myCoursesUrl = `${baseURL}/myCourses`;
-
-        const requestHeaders = {
-            ...headers,
-        };
-        const token = GM_getValue("token", "");
-        if (token) {
-            requestHeaders.Authorization = token;
-        } else {
-            showNotification("未检测到登录信息，请先登录！", "error");
-            document.getElementById("main-content").style.display = "none";
-            document.getElementById("login-prompt").style.display = "block";
-            return;
-        }
-
-        GM_xmlhttpRequest({
-            method: "POST",
-            url: myCoursesUrl,
-            headers: requestHeaders,
-            onload: (response) => {
-                const result = JSON.parse(response.responseText);
-                if (result.code === 0) {
-                    const courses = result.data;
-                    displayCourses(courses);
-                } else {
-                    showNotification("获取课程失败：" + result.msg, "error");
                     document.getElementById("main-content").style.display = "none";
                     document.getElementById("login-prompt").style.display = "block";
                 }
@@ -707,6 +705,35 @@
         });
     };
 
+    async function exportWorksInBatches(works) {
+        for (let batchStart = 0; batchStart < works.length; batchStart += API_CONCURRENCY_LIMIT) {
+            const batch = works.slice(batchStart, batchStart + API_CONCURRENCY_LIMIT);
+            const batchEnd = batchStart + batch.length;
+            updateStatusMessage(`正在预取第 ${batchStart + 1}-${batchEnd}/${works.length} 份作业题目...`);
+
+            const prefetchedResults = await runWithConcurrency(
+                batch,
+                API_CONCURRENCY_LIMIT,
+                (work) => collectWorkQuestions(work.workId)
+            );
+
+            for (let i = 0; i < batch.length; i++) {
+                const work = batch[i];
+                const prefetched = prefetchedResults[i];
+                if (prefetched.status === "fulfilled") {
+                    await exportQuestions(work.workId, work.workName, prefetched.value);
+                } else {
+                    console.error(prefetched.reason);
+                    const errorMessage = prefetched.reason && prefetched.reason.message
+                        ? prefetched.reason.message
+                        : String(prefetched.reason);
+                    showNotification("导出过程中出现错误：" + errorMessage, "error");
+                    updateStatusMessage("", false);
+                }
+            }
+        }
+    }
+
     async function exportAllWorks(courseId) {
         try {
             const works = await getCourseWorksAsync(courseId);
@@ -715,9 +742,7 @@
                 return;
             }
 
-            for (const work of works) {
-                await exportQuestions(work.workId, work.workName);
-            }
+            await exportWorksInBatches(works);
 
             showNotification("所有作业已成功导出！", "success");
         } catch (error) {
@@ -776,20 +801,29 @@
             exportAllCoursesBtn.textContent = "导出中...";
 
             const courses = await getMyCoursesAsync();
+            const courseWorksResults = await runWithConcurrency(
+                courses,
+                API_CONCURRENCY_LIMIT,
+                (course) => getCourseWorksAsync(course.courseId)
+            );
+
             let successCount = 0;
             let failureCount = 0;
 
-            for (const course of courses) {
+            for (let i = 0; i < courses.length; i++) {
+                const course = courses[i];
+                const worksResult = courseWorksResults[i];
                 try {
-                    const works = await getCourseWorksAsync(course.courseId);
+                    if (worksResult.status === "rejected") {
+                        throw worksResult.reason;
+                    }
 
+                    const works = worksResult.value;
                     if (!works || works.length === 0) {
                         throw new Error(`课程 "${course.courseName}" 没有作业或获取作业失败`);
                     }
 
-                    for (const work of works) {
-                        await exportQuestions(work.workId, work.workName);
-                    }
+                    await exportWorksInBatches(works);
 
                     successCount++;
                     showNotification(`课程 "${course.courseName}" 的作业导出成功。`, "success");
@@ -937,13 +971,92 @@ function downloadImage(url) {
     });
 }
 
-async function exportQuestions(workId, workName) {
+async function collectWorkQuestions(workId, onProgress) {
+    const collectedQuestions = {};
+    let noNewQuestionsCount = 0;
+    const maxIterations = 100;
+
+    for (let i = 0; i < maxIterations; i++) {
+        const questions = await getQuestions(workId);
+        let newQuestionFound = false;
+
+        for (const question of questions) {
+            const questionId = question.id;
+            if (!collectedQuestions[questionId]) {
+                collectedQuestions[questionId] = question;
+                newQuestionFound = true;
+            }
+        }
+
+        const totalQuestions = Object.keys(collectedQuestions).length;
+        if (onProgress) {
+            onProgress(totalQuestions);
+        }
+
+        if (!newQuestionFound) {
+            noNewQuestionsCount += 1;
+            if (noNewQuestionsCount >= 10) {
+                break;
+            }
+        } else {
+            noNewQuestionsCount = 0;
+        }
+    }
+
+    return collectedQuestions;
+}
+
+async function fetchAndDecodeImage(imgurl) {
+    const imageData = await downloadImage(imgurl);
+    const imageBlob = new Blob([imageData], { type: 'image/png' });
+    const objectUrl = URL.createObjectURL(imageBlob);
+
+    let img;
+    try {
+        img = await new Promise((resolve, reject) => {
+            const imageElement = new Image();
+            imageElement.onload = () => resolve(imageElement);
+            imageElement.onerror = (err) => reject(err);
+            imageElement.src = objectUrl;
+        });
+    } finally {
+        URL.revokeObjectURL(objectUrl);
+    }
+
+    const originalWidth = img.width;
+    const originalHeight = img.height;
+
+    const maxWidth = 500;
+    const maxHeight = 500;
+
+    let width = originalWidth;
+    let height = originalHeight;
+
+    if (width > maxWidth || height > maxHeight) {
+        const widthRatio = maxWidth / width;
+        const heightRatio = maxHeight / height;
+        const scale = Math.min(widthRatio, heightRatio);
+        width = width * scale;
+        height = height * scale;
+    }
+
+    const imageDataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = (err) => reject(err);
+        reader.readAsDataURL(imageBlob);
+    });
+
+    return {
+        imageDataUrl,
+        width,
+        height,
+    };
+}
+
+async function exportQuestions(workId, workName, prefetchedQuestions = null) {
     try {
         updateStatusMessage(`开始导出作业 "${workName}" 的题目，请稍候...`);
-
-        let collectedQuestions = {};
-        let noNewQuestionsCount = 0;
-        const maxIterations = 100;
 
         let progressBar = document.getElementById("export-progress-bar");
         if (progressBar) {
@@ -1006,40 +1119,10 @@ async function exportQuestions(workId, workName) {
             `;
             progressBar.appendChild(progressText);
 
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes moveLight {
-                    0% { left: -50px; }
-                    100% { left: 100%; }
-                }
-            `;
-            document.head.appendChild(style);
-
-            for (let i = 0; i < maxIterations; i++) {
-                const questions = await getQuestions(workId);
-                let newQuestionFound = false;
-
-                for (const question of questions) {
-                    const questionId = question.id;
-                    if (!collectedQuestions[questionId]) {
-                        collectedQuestions[questionId] = question;
-                        newQuestionFound = true;
-                    }
-                }
-
-                const totalQuestions = Object.keys(collectedQuestions).length;
-                progressText.textContent = `已收集: ${totalQuestions} 题`;
-                progressIndicator.style.width = `${Math.min((totalQuestions / 100) * 100, 100)}%`;
-
-                if (!newQuestionFound) {
-                    noNewQuestionsCount += 1;
-                    if (noNewQuestionsCount >= 10) {
-                        break;
-                    }
-                } else {
-                    noNewQuestionsCount = 0;
-                }
-            }
+            const collectedQuestions = prefetchedQuestions || await collectWorkQuestions(workId, (totalCollected) => {
+                progressText.textContent = `已收集: ${totalCollected} 题`;
+                progressIndicator.style.width = `${Math.min((totalCollected / 100) * 100, 100)}%`;
+            });
 
             const totalQuestions = Object.keys(collectedQuestions).length;
             if (totalQuestions === 0) {
@@ -1068,6 +1151,38 @@ async function exportQuestions(workId, workName) {
             );
 
             const sortedQuestionIds = Object.keys(collectedQuestions).sort((a, b) => a - b);
+
+            const uniqueImgUrls = [];
+            const seenImgUrls = new Set();
+            for (const questionId of sortedQuestionIds) {
+                const imgurl = collectedQuestions[questionId].imgurl;
+                if (imgurl && !seenImgUrls.has(imgurl)) {
+                    seenImgUrls.add(imgurl);
+                    uniqueImgUrls.push(imgurl);
+                }
+            }
+
+            const imageCache = new Map();
+            if (uniqueImgUrls.length > 0) {
+                let completedImages = 0;
+                const imageResults = await runWithConcurrency(
+                    uniqueImgUrls,
+                    IMAGE_CONCURRENCY_LIMIT,
+                    async (imgurl) => {
+                        try {
+                            return await fetchAndDecodeImage(imgurl);
+                        } finally {
+                            completedImages += 1;
+                            progressText.textContent = `正在下载图片 ${completedImages}/${uniqueImgUrls.length}`;
+                            progressIndicator.style.width = `${Math.min((completedImages / uniqueImgUrls.length) * 100, 100)}%`;
+                        }
+                    }
+                );
+                uniqueImgUrls.forEach((imgurl, idx) => {
+                    imageCache.set(imgurl, imageResults[idx]);
+                });
+            }
+
             for (let i = 0; i < sortedQuestionIds.length; i++) {
                 const questionId = sortedQuestionIds[i];
                 const question = collectedQuestions[questionId];
@@ -1083,40 +1198,9 @@ async function exportQuestions(workId, workName) {
                 );
 
                 if (imgurl) {
-                    try {
-                        const imageData = await downloadImage(imgurl);
-                        const imageBlob = new Blob([imageData], { type: 'image/png' });
-
-                        const img = await new Promise((resolve, reject) => {
-                            const img = new Image();
-                            img.onload = () => resolve(img);
-                            img.onerror = (err) => reject(err);
-                            img.src = URL.createObjectURL(imageBlob);
-                        });
-
-                        const originalWidth = img.width;
-                        const originalHeight = img.height;
-
-                        const maxWidth = 500;
-                        const maxHeight = 500;
-
-                        let width = originalWidth;
-                        let height = originalHeight;
-
-                        if (width > maxWidth || height > maxHeight) {
-                            const widthRatio = maxWidth / width;
-                            const heightRatio = maxHeight / height;
-                            const scale = Math.min(widthRatio, heightRatio);
-                            width = width * scale;
-                            height = height * scale;
-                        }
-
-                        const imageDataUrl = await new Promise((resolve) => {
-                            const reader = new FileReader();
-                            reader.onloadend = () => resolve(reader.result);
-                            reader.readAsDataURL(imageBlob);
-                        });
-
+                    const imageResult = imageCache.get(imgurl);
+                    if (imageResult && imageResult.status === "fulfilled") {
+                        const { imageDataUrl, width, height } = imageResult.value;
                         const image = new ImageRun({
                             data: imageDataUrl,
                             transformation: {
@@ -1131,9 +1215,10 @@ async function exportQuestions(workId, workName) {
                                 alignment: AlignmentType.CENTER
                             })
                         );
-                    } catch (error) {
+                    } else {
+                        const error = imageResult ? imageResult.reason : new Error("未知错误");
                         children.push(
-                            new Paragraph(`无法下载或处理图片：${error.message}`)
+                            new Paragraph(`无法下载或处理图片：${error && error.message}`)
                         );
                     }
                 } else {
@@ -1311,8 +1396,7 @@ async function submitAllAnswers() {
         progressBlocks.push(block);
     }
 
-    for (let i = 0; i < buttons.length; i++) {
-        const button = buttons[i];
+    await runWithConcurrency(Array.from(buttons), API_CONCURRENCY_LIMIT, async (button, i) => {
         const workId = button.getAttribute("data-work-id");
         try {
             await submitAnswer(workId, 100, button);
@@ -1321,7 +1405,7 @@ async function submitAllAnswers() {
             console.error(`提交作业 ${workId} 失败:`, error);
             progressBlocks[i].classList.add("failure");
         }
-    }
+    });
     showNotification("所有可提交的作业已完成！", "success");
 
     if (progressBar) {
@@ -1339,17 +1423,22 @@ async function submitAllCoursesAnswers() {
         submitAllCoursesBtn.textContent = "提交中...";
 
         const courses = await getMyCoursesAsync();
-        let allWorks = [];
+        const courseWorksResults = await runWithConcurrency(
+            courses,
+            API_CONCURRENCY_LIMIT,
+            (course) => getCourseWorksAsync(course.courseId)
+        );
 
-        for (const course of courses) {
-            try {
-                const works = await getCourseWorksAsync(course.courseId);
-                allWorks = allWorks.concat(works);
-            } catch (error) {
-                console.error(`获取课程 ${course.courseName} 的作业失败:`, error);
+        let allWorks = [];
+        courseWorksResults.forEach((result, index) => {
+            const course = courses[index];
+            if (result.status === "fulfilled") {
+                allWorks = allWorks.concat(result.value);
+            } else {
+                console.error(`获取课程 ${course.courseName} 的作业失败:`, result.reason);
                 showNotification(`课程 ${course.courseName} 的作业获取失败，跳过该课程。`, "error");
             }
-        }
+        });
 
         const totalWorks = allWorks.length;
 
@@ -1376,8 +1465,7 @@ async function submitAllCoursesAnswers() {
             progressBlocks.push(block);
         }
 
-        for (let i = 0; i < allWorks.length; i++) {
-            const work = allWorks[i];
+        await runWithConcurrency(allWorks, API_CONCURRENCY_LIMIT, async (work, i) => {
             try {
                 await submitAnswerAsync(work.workId, 100);
                 progressBlocks[i].classList.add("success");
@@ -1385,7 +1473,7 @@ async function submitAllCoursesAnswers() {
                 console.error(`提交作业 ${work.workId} 失败:`, error);
                 progressBlocks[i].classList.add("failure");
             }
-        }
+        });
         showNotification("所有可提交的课程作业已完成！", "success");
         if (progressBar) {
             setTimeout(() => {
