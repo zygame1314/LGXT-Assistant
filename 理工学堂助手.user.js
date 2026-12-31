@@ -4,6 +4,7 @@
 // @description  自动化理工学堂，让学习更轻松！✨自动提交作业、导出题目和跟踪进度，一站式搞定所有任务，提高效率，让你专注学习🚀
 // @author       Yi
 // @match        http://lgxt.wutp.com.cn/*
+// @connect      lgxt.wutp.com.cn
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setValue
 // @grant        GM_getValue
@@ -20,6 +21,7 @@
     "use strict";
 
     const baseURL = "http://lgxt.wutp.com.cn/api";
+    const ALLOWED_IMAGE_HOSTS = new Set(["lgxt.wutp.com.cn"]);
     const headers = {
         Accept: "*/*",
         "Content-Type": "application/x-www-form-urlencoded",
@@ -1004,18 +1006,74 @@ function getQuestions(workId) {
     });
 }
 
+function validateImageUrl(url) {
+    if (typeof url !== "string" || !url.trim()) {
+        throw new Error("无效的图片 URL");
+    }
+
+    let parsed;
+    try {
+        parsed = new URL(url.trim(), baseURL);
+    } catch (e) {
+        throw new Error(`无法解析图片 URL：${url}`);
+    }
+
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        throw new Error(`不允许的图片协议：${parsed.protocol}`);
+    }
+
+    if (parsed.username || parsed.password) {
+        throw new Error("图片 URL 不允许包含认证信息");
+    }
+
+    const hostname = parsed.hostname.toLowerCase();
+    if (!ALLOWED_IMAGE_HOSTS.has(hostname)) {
+        throw new Error(`不允许的图片主机：${hostname}`);
+    }
+
+    return parsed.href;
+}
+
 function downloadImage(url) {
     return new Promise((resolve, reject) => {
+        let validatedUrl;
+        try {
+            validatedUrl = validateImageUrl(url);
+        } catch (error) {
+            console.error("拒绝下载不受信任的图片 URL：", url, error);
+            reject(error);
+            return;
+        }
+
         GM_xmlhttpRequest({
             method: "GET",
-            url: url,
+            url: validatedUrl,
             responseType: "arraybuffer",
+            anonymous: true,
             onload: (response) => {
+                if (!response || typeof response.status !== "number" || response.status < 200 || response.status >= 300) {
+                    const status = response && response.status !== undefined ? response.status : "unknown";
+                    const error = new Error(`图片请求失败，HTTP 状态码：${status}`);
+                    console.error("下载图片失败：", error);
+                    reject(error);
+                    return;
+                }
+
+                if (response.finalUrl) {
+                    try {
+                        validateImageUrl(response.finalUrl);
+                    } catch (error) {
+                        console.error("拒绝不受信任的图片重定向地址：", response.finalUrl, error);
+                        reject(error);
+                        return;
+                    }
+                }
+
                 resolve(response.response);
             },
             onerror: (error) => {
                 console.error("下载图片失败：", error);
-                reject(error);
+                reject(error instanceof Error ? error : new Error("下载图片网络错误"));
             },
         });
     });
