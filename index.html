@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>理工学堂助手 - 使用教程</title>
-    <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/aos@2.3.4/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/aos@2.3.4/dist/aos.css" /></noscript>
     <style>
         :root {
             --primary-color: #4a90e2;
@@ -24,6 +24,14 @@
             color: var(--text-color);
             line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            vertical-align: -0.125em;
         }
 
         .background-animation {
@@ -639,6 +647,7 @@
 
         .video-thumbnail img {
             width: 100%;
+            height: auto;
             display: block;
             transition: transform 0.5s ease;
         }
@@ -873,6 +882,26 @@
 </head>
 
 <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+        <symbol id="icon-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+        <symbol id="icon-python" viewBox="0 0 448 512"><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"/></symbol>
+        <symbol id="icon-book-open" viewBox="0 0 576 512"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"/></symbol>
+        <symbol id="icon-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
+        <symbol id="icon-code-branch" viewBox="0 0 448 512"><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3v87.8c18.8-10.9 40.7-17.1 64-17.1h96c35.3 0 64-28.7 64-64v-6.7C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V160c0 70.7-57.3 128-128 128H176c-35.3 0-64 28.7-64 64v6.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V352 153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm232 0a24 24 0 1 0 -48 0 24 24 0 1 0 48 0zM80 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"/></symbol>
+        <symbol id="icon-cogs" viewBox="0 0 640 512"><path d="M308.5 135.3c7.1-6.3 9.9-16.2 6.2-25c-2.3-5.3-4.8-10.5-7.6-15.5L304 89.4c-3-5-6.3-9.9-9.8-14.6c-5.7-7.6-15.7-10.1-24.7-7.1l-28.2 9.3c-10.7-8.8-23-16-36.2-20.9L199 27.1c-1.9-9.3-9.1-16.7-18.5-17.8C173.9 8.4 167.2 8 160.4 8h-.7c-6.8 0-13.5 .4-20.1 1.2c-9.4 1.1-16.6 8.6-18.5 17.8L115 56.1c-13.3 5-25.5 12.1-36.2 20.9L50.5 67.8c-9-3-19-.5-24.7 7.1c-3.5 4.7-6.8 9.6-9.9 14.6l-3 5.3c-2.8 5-5.3 10.2-7.6 15.6c-3.7 8.7-.9 18.6 6.2 25l22.2 19.8C32.6 161.9 32 168.9 32 176s.6 14.1 1.7 20.9L11.5 216.7c-7.1 6.3-9.9 16.2-6.2 25c2.3 5.3 4.8 10.5 7.6 15.6l3 5.2c3 5.1 6.3 9.9 9.9 14.6c5.7 7.6 15.7 10.1 24.7 7.1l28.2-9.3c10.7 8.8 23 16 36.2 20.9l6.1 29.1c1.9 9.3 9.1 16.7 18.5 17.8c6.7 .8 13.5 1.2 20.4 1.2s13.7-.4 20.4-1.2c9.4-1.1 16.6-8.6 18.5-17.8l6.1-29.1c13.3-5 25.5-12.1 36.2-20.9l28.2 9.3c9 3 19 .5 24.7-7.1c3.5-4.7 6.8-9.5 9.8-14.6l3.1-5.4c2.8-5 5.3-10.2 7.6-15.5c3.7-8.7 .9-18.6-6.2-25l-22.2-19.8c1.1-6.8 1.7-13.8 1.7-20.9s-.6-14.1-1.7-20.9l22.2-19.8zM112 176a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM504.7 500.5c6.3 7.1 16.2 9.9 25 6.2c5.3-2.3 10.5-4.8 15.5-7.6l5.4-3.1c5-3 9.9-6.3 14.6-9.8c7.6-5.7 10.1-15.7 7.1-24.7l-9.3-28.2c8.8-10.7 16-23 20.9-36.2l29.1-6.1c9.3-1.9 16.7-9.1 17.8-18.5c.8-6.7 1.2-13.5 1.2-20.4s-.4-13.7-1.2-20.4c-1.1-9.4-8.6-16.6-17.8-18.5L583.9 307c-5-13.3-12.1-25.5-20.9-36.2l9.3-28.2c3-9 .5-19-7.1-24.7c-4.7-3.5-9.6-6.8-14.6-9.9l-5.3-3c-5-2.8-10.2-5.3-15.6-7.6c-8.7-3.7-18.6-.9-25 6.2l-19.8 22.2c-6.8-1.1-13.8-1.7-20.9-1.7s-14.1 .6-20.9 1.7l-19.8-22.2c-6.3-7.1-16.2-9.9-25-6.2c-5.3 2.3-10.5 4.8-15.6 7.6l-5.2 3c-5.1 3-9.9 6.3-14.6 9.9c-7.6 5.7-10.1 15.7-7.1 24.7l9.3 28.2c-8.8 10.7-16 23-20.9 36.2L315.1 313c-9.3 1.9-16.7 9.1-17.8 18.5c-.8 6.7-1.2 13.5-1.2 20.4s.4 13.7 1.2 20.4c1.1 9.4 8.6 16.6 17.8 18.5l29.1 6.1c5 13.3 12.1 25.5 20.9 36.2l-9.3 28.2c-3 9-.5 19 7.1 24.7c4.7 3.5 9.5 6.8 14.6 9.8l5.4 3.1c5 2.8 10.2 5.3 15.5 7.6c8.7 3.7 18.6 .9 25-6.2l19.8-22.2c6.8 1.1 13.8 1.7 20.9 1.7s14.1-.6 20.9-1.7l19.8 22.2zM464 304a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 512 512"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></symbol>
+        <symbol id="icon-external-link-alt" viewBox="0 0 512 512"><path d="M352 0c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9L370.7 96 201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L416 141.3l41.4 41.4c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V32c0-17.7-14.3-32-32-32H352zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></symbol>
+        <symbol id="icon-file-export" viewBox="0 0 576 512"><path d="M0 64C0 28.7 28.7 0 64 0H224V128c0 17.7 14.3 32 32 32H384V288H216c-13.3 0-24 10.7-24 24s10.7 24 24 24H384V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zM384 336V288H494.1l-39-39c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l80 80c9.4 9.4 9.4 24.6 0 33.9l-80 80c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l39-39H384zm0-208H256V0L384 128z"/></symbol>
+        <symbol id="icon-globe" viewBox="0 0 512 512"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 576 512"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></symbol>
+        <symbol id="icon-lightbulb" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol>
+        <symbol id="icon-sync-alt" viewBox="0 0 512 512"><path d="M142.9 142.9c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5c0 0 0 0 0 0H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5c7.7-21.8 20.2-42.3 37.8-59.8zM16 312v7.6 .7V440c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l41.6-41.6c87.6 86.5 228.7 86.2 315.8-1c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.2 62.2-162.7 62.5-225.3 1L185 329c6.9-6.9 8.9-17.2 5.2-26.2s-12.5-14.8-22.2-14.8H48.4h-.7H40c-13.3 0-24 10.7-24 24z"/></symbol>
+        <symbol id="icon-tasks" viewBox="0 0 512 512"><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></symbol>
+        <symbol id="icon-terminal" viewBox="0 0 576 512"><path d="M9.4 86.6C-3.1 74.1-3.1 53.9 9.4 41.4s32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L178.7 256 9.4 86.6zM256 416H544c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol>
+        <symbol id="icon-tools" viewBox="0 0 512 512"><path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4h54.1l109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109V104c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7H352c-8.8 0-16-7.2-16-16V102.6c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol>
+        <symbol id="icon-user-circle" viewBox="0 0 512 512"><path d="M399 384.2C376.9 345.8 335.4 320 288 320H224c-47.4 0-88.9 25.8-111 64.2c35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></symbol>
+    </svg>
     <div class="background-animation"></div>
 
     <div class="glow"></div>
@@ -903,7 +932,7 @@
                 <div class="version-content" id="exe-version">
                     <div class="steps">
                         <div class="step" data-aos="fade-up">
-                            <div class="step-icon"><i class="fas fa-download"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></div>
                             <h2>下载与安装</h2>
                             <div class="step-content">
                                 <p><a
@@ -913,7 +942,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="100">
-                            <div class="step-icon"><i class="fas fa-user-circle"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user-circle"></use></svg></div>
                             <h2>登录账号</h2>
                             <div class="step-content">
                                 <p>打开应用程序，输入你的理工学堂账号和密码进行登录。可以选择记住密码，方便下次快速登录。</p>
@@ -921,7 +950,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="200">
-                            <div class="step-icon"><i class="fas fa-book-open"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book-open"></use></svg></div>
                             <h2>浏览课程</h2>
                             <div class="step-content">
                                 <p>登录成功后将展示你所选课程的列表。点击任意课程即可查看该课程已发布的作业。</p>
@@ -929,7 +958,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="300">
-                            <div class="step-icon"><i class="fas fa-tasks"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-tasks"></use></svg></div>
                             <h2>查看作业</h2>
                             <div class="step-content">
                                 <p>在课程页面中，你可以查看该课程的所有作业。点击"查看题目"即可浏览作业详情。</p>
@@ -937,7 +966,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="400">
-                            <div class="step-icon"><i class="fas fa-file-export"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file-export"></use></svg></div>
                             <h2>导出题目</h2>
                             <div class="step-content">
                                 <p>你可以将题目导出为 Word 或 PDF 格式，方便离线查看和打印，记得在设置中选择导出选项。</p>
@@ -945,7 +974,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="500">
-                            <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cogs"></use></svg></div>
                             <h2>设置与个性化</h2>
                             <div class="step-content">
                                 <p>在设置页面，你可以修改导出路径、选择导出格式，以及查看你的账户信息。</p>
@@ -957,7 +986,7 @@
                 <div class="version-content" id="python-version">
                     <div class="steps">
                         <div class="step" data-aos="fade-up">
-                            <div class="step-icon"><i class="fab fa-python"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-python"></use></svg></div>
                             <h2>环境准备</h2>
                             <div class="step-content">
                                 <p>确保你的电脑已安装 Python 3.7 或更高版本。建议从<a href="https://www.python.org/downloads/"
@@ -966,7 +995,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="100">
-                            <div class="step-icon"><i class="fas fa-download"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></div>
                             <h2>下载源码</h2>
                             <div class="step-content">
                                 <p>下载<a href="https://gitee.com/zygame1314/LGXT-Assistant/releases/download/1.1.1/%E7%90%86%E5%B7%A5%E5%AD%A6%E5%A0%82%E5%8A%A9%E6%89%8B.pyw"
@@ -976,7 +1005,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="200">
-                            <div class="step-icon"><i class="fas fa-terminal"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg></div>
                             <h2>安装依赖</h2>
                             <div class="step-content">
                                 <p>在项目中下载 <a href="https://gitee.com/zygame1314/LGXT-Assistant/raw/main/requirements.txt
@@ -987,7 +1016,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="300">
-                            <div class="step-icon"><i class="fas fa-play"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg></div>
                             <h2>运行程序</h2>
                             <div class="step-content">
                                 <p>在命令行中运行 <code>python 理工学堂助手.py</code> 启动程序。然后输入你的理工学堂账号和密码。</p>
@@ -995,7 +1024,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="400">
-                            <div class="step-icon"><i class="fas fa-book-open"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book-open"></use></svg></div>
                             <h2>使用功能</h2>
                             <div class="step-content">
                                 <p>按照程序提示，选择相应的功能，如浏览课程、查看作业、导出题目等。</p>
@@ -1003,7 +1032,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="500">
-                            <div class="step-icon"><i class="fas fa-code"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></div>
                             <h2>自定义开发</h2>
                             <div class="step-content">
                                 <p>Python 版本允许你根据需求修改源码，添加新功能或优化现有功能。</p>
@@ -1015,7 +1044,7 @@
                 <div class="version-content" id="tampermonkey-version">
                     <div class="steps">
                         <div class="step" data-aos="fade-up">
-                            <div class="step-icon"><i class="fas fa-globe"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg></div>
                             <h2>安装油猴扩展</h2>
                             <div class="step-content">
                                 <p>首先，确保你的浏览器已安装 Tampermonkey 或 Violentmonkey 扩展程序。</p>
@@ -1026,7 +1055,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="100">
-                            <div class="step-icon"><i class="fas fa-download"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></div>
                             <h2>下载油猴脚本</h2>
                             <div class="step-content">
                                 <p>点击下面的链接下载并安装理工学堂助手的油猴脚本：</p>
@@ -1036,7 +1065,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="200">
-                            <div class="step-icon"><i class="fas fa-tools"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-tools"></use></svg></div>
                             <h2>配置脚本</h2>
                             <div class="step-content">
                                 <p>在安装完成后，即可进入油猴脚本的管理界面查看已安装的脚本。你可以根据需要调整脚本的设置。</p>
@@ -1044,7 +1073,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="300">
-                            <div class="step-icon"><i class="fas fa-play"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg></div>
                             <h2>运行与使用</h2>
                             <div class="step-content">
                                 <p>打开理工学堂，脚本会自动运行。</p>
@@ -1052,7 +1081,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="400">
-                            <div class="step-icon"><i class="fas fa-sync-alt"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sync-alt"></use></svg></div>
                             <h2>更新与反馈</h2>
                             <div class="step-content">
                                 <p>你可以在 <a href="https://scriptcat.org/zh-CN/script-show-page/2774"
@@ -1061,7 +1090,7 @@
                         </div>
 
                         <div class="step" data-aos="fade-up" data-aos-delay="500">
-                            <div class="step-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg></div>
                             <h2>脚本原理</h2>
                             <div class="step-content">
                                 <p>该脚本通过发送 API 请求与理工学堂后台交互，获取用户的课程、作业等数据。</p>
@@ -1082,7 +1111,10 @@
                 <div class="video-decoration right"></div>
                 <div class="video-container">
                     <div class="video-thumbnail">
-                        <img src="理工学堂通关视频封面.jpg" alt="Video Thumbnail">
+                        <picture>
+                            <source srcset="理工学堂通关视频封面.webp" type="image/webp">
+                            <img src="理工学堂通关视频封面.jpg" alt="Video Thumbnail" loading="lazy" decoding="async" width="800" height="533">
+                        </picture>
                         <div class="play-button">
                             <svg class="play-icon" viewBox="0 0 64 64">
                                 <polygon points="23,15 23,49 49,32" fill="#ffffff" />
@@ -1090,7 +1122,7 @@
                         </div>
                     </div>
                     <video id="tutorial-video"
-                        src="https://bucket.zygame1314.com/static/videos/理工学堂通关视频.mp4" controls
+                        data-src="https://bucket.zygame1314.com/static/videos/理工学堂通关视频.mp4" preload="none" controls
                         style="display: none;"></video>
                 </div>
                 <div class="video-info">
@@ -1108,14 +1140,14 @@
 
             <div class="github-section">
                 <div class="github-logo">
-                    <i class="fab fa-github"></i>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
                 </div>
                 <h2 class="github-title">Github 项目</h2>
                 <p class="github-description">
                     理工学堂助手是开源项目，欢迎贡献。无论是报告问题、提出建议，还是提交代码，都可以在我的 GitHub 仓库找到相关信息。
                 </p>
                 <a href="https://github.com/zygame1314/LGXT-Assistant" target="_blank" class="github-btn">
-                    <i class="fab fa-github"></i> 前往 GitHub 仓库
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> 前往 GitHub 仓库
                 </a>
             </div>
 
@@ -1128,20 +1160,20 @@
                     理工学堂助手也在 Gitee 上发布，方便国内用户下载资源。
                 </p>
                 <a href="https://gitee.com/zygame1314/LGXT-Assistant" target="_blank" class="github-btn">
-                    <i class="fas fa-code-branch"></i> 前往 Gitee 仓库
+                    <svg class="icon" aria-hidden="true"><use href="#icon-code-branch"></use></svg> 前往 Gitee 仓库
                 </a>
             </div>
 
             <div class="github-section">
                 <div class="github-logo">
-                    <i class="fas fa-home"></i>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
                 </div>
                 <h2 class="github-title">个人主页</h2>
                 <p class="github-description">
                     欢迎访问我的个人主页，了解更多我的项目和动态。
                 </p>
                 <a href="https://zygame1314.com" target="_blank" class="github-btn">
-                    <i class="fas fa-external-link-alt"></i> 访问我的主页
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external-link-alt"></use></svg> 访问我的主页
                 </a>
             </div>
 
@@ -1165,19 +1197,23 @@
                     <p>&copy; 2024 zygame1314 - 版权所有</p>
                     <p>岂曰无衣，与子同裳。</p>
                     <div class="social-icons">
-                        <a href="https://github.com/zygame1314" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://gitee.com/zygame1314" target="_blank"><i class="fas fa-code-branch"></i></a>
-                        <a href="https://zygame1314.com" target="_blank"><i class="fas fa-home"></i></a>
+                        <a href="https://github.com/zygame1314" target="_blank"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                        <a href="https://gitee.com/zygame1314" target="_blank"><svg class="icon" aria-hidden="true"><use href="#icon-code-branch"></use></svg></a>
+                        <a href="https://zygame1314.com" target="_blank"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg></a>
                     </div>
                 </div>
             </footer>
 
-            <script src="https://cdn.jsdmirror.com/npm/aos@2.3.4/dist/aos.js"></script>
+            <script src="https://cdn.jsdmirror.com/npm/aos@2.3.4/dist/aos.js" defer></script>
             <script>
-                AOS.init({
-                    duration: 800,
-                    once: true,
-                    offset: 100
+                document.addEventListener('DOMContentLoaded', function () {
+                    if (window.AOS) {
+                        AOS.init({
+                            duration: 800,
+                            once: true,
+                            offset: 100
+                        });
+                    }
                 });
 
                 function createEnhancedBackgroundAnimation() {
@@ -1326,6 +1362,9 @@
                 document.querySelector('.video-thumbnail').addEventListener('click', function () {
                     this.style.display = 'none';
                     var video = document.getElementById('tutorial-video');
+                    if (!video.getAttribute('src') && video.dataset.src) {
+                        video.src = video.dataset.src;
+                    }
                     video.style.display = 'block';
                     video.play();
                 });
