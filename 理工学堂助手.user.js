@@ -622,20 +622,37 @@
 
     const displayCourses = (courses) => {
         const courseList = document.getElementById("course-list");
-        courseList.innerHTML = "";
+        courseList.replaceChildren();
 
         courses.forEach((course) => {
+            const courseName = String(course.courseName ?? "");
+            const courseId = String(course.courseId ?? "");
+
             const courseItem = document.createElement("div");
             courseItem.className = "course-item";
-            courseItem.innerHTML = `
-            <div>
-                <span title="${course.courseName}">${course.courseName}</span>
-                <div class="course-buttons">
-                    <button class="load-works-btn" data-course-id="${course.courseId}">查看作业</button>
-                    <button class="export-all-works-btn" data-course-id="${course.courseId}">导出所有作业</button>
-                </div>
-            </div>
-        `;
+
+            const courseRow = document.createElement("div");
+
+            const courseTitle = document.createElement("span");
+            courseTitle.title = courseName;
+            courseTitle.textContent = courseName;
+
+            const courseButtons = document.createElement("div");
+            courseButtons.className = "course-buttons";
+
+            const loadWorksBtn = document.createElement("button");
+            loadWorksBtn.className = "load-works-btn";
+            loadWorksBtn.dataset.courseId = courseId;
+            loadWorksBtn.textContent = "查看作业";
+
+            const exportAllWorksBtn = document.createElement("button");
+            exportAllWorksBtn.className = "export-all-works-btn";
+            exportAllWorksBtn.dataset.courseId = courseId;
+            exportAllWorksBtn.textContent = "导出所有作业";
+
+            courseButtons.append(loadWorksBtn, exportAllWorksBtn);
+            courseRow.append(courseTitle, courseButtons);
+            courseItem.appendChild(courseRow);
             courseList.appendChild(courseItem);
         });
 
@@ -855,39 +872,72 @@
 
     const displayWorks = (works) => {
         const workList = document.getElementById("work-list");
-        workList.innerHTML = "";
+        workList.replaceChildren();
 
         works.forEach((work) => {
+            const workName = String(work.workName ?? "");
+            const workTimes = String(work.times ?? "");
+            const workTryTimes = String(work.tryTimes ?? "");
+            const workId = String(work.workId ?? "");
+
             const workItem = document.createElement("div");
             workItem.className = "work-item";
 
+            const hasGrade = work.grade !== null && work.grade !== undefined;
             const isCompleted =
                   work.times >= work.tryTimes ||
-                  (work.grade !== null && work.grade >= 60);
-            const statusClass = isCompleted ? "completed" : "";
-            const gradeText = work.grade !== null ? `分数：${work.grade}` : "";
-            workItem.innerHTML = `
-                <div>
-                    <span title="${work.workName}">${work.workName}</span>
-                    <span>(${work.times}/${work.tryTimes} 次)</span>
-                </div>
-                <div>
-                    <div style="display:flex; align-items:center; flex-wrap:wrap;">
-                        <span class="status ${statusClass}">${isCompleted ? "已完成" : "未完成"}</span>
-                        <span class="grade-text" style="margin-left: 8px;">${gradeText}</span>
-                    </div>
-                    <div style="margin-top: 5px;">
-                        <button class="submit-100-btn" data-work-id="${work.workId}">
-                            提交100分
-                        </button>
-                        <button class="export-questions-btn" data-work-id="${work.workId}" data-work-name="${work.workName}" style="margin-left: 5px;">
-                            导出作业
-                        </button>
-                    </div>
-                </div>
-            `;
-workList.appendChild(workItem);
-});
+                  (hasGrade && work.grade >= 60);
+            const gradeText = hasGrade ? `分数：${String(work.grade)}` : "";
+
+            const titleRow = document.createElement("div");
+
+            const workTitle = document.createElement("span");
+            workTitle.title = workName;
+            workTitle.textContent = workName;
+
+            const attemptsSpan = document.createElement("span");
+            attemptsSpan.textContent = `(${workTimes}/${workTryTimes} 次)`;
+
+            titleRow.append(workTitle, attemptsSpan);
+
+            const detailsRow = document.createElement("div");
+
+            const statusContainer = document.createElement("div");
+            statusContainer.style.display = "flex";
+            statusContainer.style.alignItems = "center";
+            statusContainer.style.flexWrap = "wrap";
+
+            const statusSpan = document.createElement("span");
+            statusSpan.className = isCompleted ? "status completed" : "status";
+            statusSpan.textContent = isCompleted ? "已完成" : "未完成";
+
+            const gradeSpan = document.createElement("span");
+            gradeSpan.className = "grade-text";
+            gradeSpan.style.marginLeft = "8px";
+            gradeSpan.textContent = gradeText;
+
+            statusContainer.append(statusSpan, gradeSpan);
+
+            const actionsContainer = document.createElement("div");
+            actionsContainer.style.marginTop = "5px";
+
+            const submitBtn = document.createElement("button");
+            submitBtn.className = "submit-100-btn";
+            submitBtn.dataset.workId = workId;
+            submitBtn.textContent = "提交100分";
+
+            const exportBtn = document.createElement("button");
+            exportBtn.className = "export-questions-btn";
+            exportBtn.dataset.workId = workId;
+            exportBtn.dataset.workName = workName;
+            exportBtn.style.marginLeft = "5px";
+            exportBtn.textContent = "导出作业";
+
+            actionsContainer.append(submitBtn, exportBtn);
+            detailsRow.append(statusContainer, actionsContainer);
+            workItem.append(titleRow, detailsRow);
+            workList.appendChild(workItem);
+        });
 
 document.querySelectorAll(".submit-100-btn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
